@@ -1023,62 +1023,62 @@
                     <div class="spec-item">
                         <span class="spec-val">10 Điểm</span>
                         <span class="spec-lbl">0,5 điểm / câu</span>
-                    </div>
+                    <span>Đã hoàn thành bài làm?</span>
+                </div>
+
+                <div style="padding: 18px 24px;">
+                    <p id="res-sync-status-msg" style="font-size: 13.5px; font-weight: 600; color: var(--primary); margin-bottom: 14px;">
+                        Đang đồng bộ kết quả bài làm lên hệ thống của giáo viên...
+                    </p>
+                    <button type="button" id="btn-student-return-home" class="btn btn-primary">
+                        Quay về màn hình chính
+                    </button>
                 </div>
             </div>
 
-            <div class="start-form-body">
-                <form id="form-student-start" novalidate>
-                    <div class="form-group">
-                        <label class="form-label" for="student-name-input">Họ và tên học sinh <span>*</span></label>
-                        <input type="text" id="student-name-input" class="form-input" placeholder="Nhập họ và tên đầy đủ (VD: Nguyễn Văn An)" required autocomplete="off">
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="student-class-input">Lớp <span>*</span></label>
-                        <input type="text" id="student-class-input" class="form-input" placeholder="Nhập tên lớp (VD: 11A1)" required autocomplete="off">
-                    </div>
-
-                    <div id="student-start-error" class="alert-error hidden" style="margin-bottom: 16px;">
-                        Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu làm bài!
-                    </div>
-
-                    <div class="rule-box">
-                        <strong>Quy định làm bài:</strong> Hệ thống tự động đảo ngẫu nhiên thứ tự 20 câu hỏi và 4 đáp án A, B, C, D. Đồng hồ đếm ngược sẽ chạy ngay khi bắt đầu và tự động nộp bài khi hết thời gian.
-                    </div>
-
-                    <button type="submit" class="btn btn-primary btn-lg">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                        </svg>
-                        <span>Bắt đầu làm bài</span>
-                    </button>
-                </form>
+            <h3 style="font-size: 17px; font-weight: 800; color: var(--slate-800); margin-bottom: 14px;">
+                Xem lại bài làm &amp; Hướng dẫn giải chi tiết
+            </h3>
+            <div id="res-review-list">
+                <!-- Chi tiết 20 câu -->
             </div>
         </div>
-    </main>
+    </section>
 
-    <!-- ==================== 3. GIAO DIỆN HỌC SINH: LÀM BÀI THI ==================== -->
-    <section id="screen-student-quiz" class="hidden">
-        <div class="quiz-subbar">
-            <div class="container quiz-subbar-inner">
-                <div class="candidate-info">
-                    Thí sinh: <strong id="quiz-student-name" style="color: var(--primary);">--</strong>
-                    &bull; Lớp: <strong id="quiz-student-class">--</strong>
-                    &bull; Đã làm: <strong id="quiz-progress-text" style="color: var(--success);">0/20</strong> câu
+    <!-- ==================== 5. GIAO DIỆN QUẢN LÝ DÀNH CHO GIÁO VIÊN ==================== -->
+    <section id="screen-teacher-dashboard" class="hidden teacher-dashboard">
+        <div class="container">
+            <!-- Thanh trạng thái kết nối Cloud Firestore -->
+            <div class="settings-card" style="padding: 14px 20px; background: #f0fdf4; border-color: #bbf7d0;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="cloud-status-dot" style="width: 11px; height: 11px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
+                    <span id="cloud-status-text" style="font-size: 13.5px; font-weight: 700; color: #166534;">
+                        Đang kết nối tới Cloud Firestore (thivatly-3b156)...
+                    </span>
                 </div>
+                <span style="font-size: 12px; color: #15803d;">Tự động cập nhật khi học sinh nộp bài từ bất kỳ máy nào</span>
+            </div>
 
-                <div style="display: flex; align-items: center; gap: 12px;">
-                    <div id="quiz-timer-box" class="timer-pill" title="Thời gian làm bài còn lại">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Cài đặt thời gian làm bài -->
+            <div class="settings-card">
+                <div>
+                    <h2 style="font-size: 16px; font-weight: 800; color: var(--slate-800); display: flex; align-items: center; gap: 8px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
-                        <span id="quiz-timer-text">15:00</span>
-                    </div>
+                        <span>Cài đặt thời gian làm bài cho học sinh</span>
+                    </h2>
+                    <p style="font-size: 13px; color: var(--slate-500); margin-top: 2px;">
+                        Thời gian mặc định là <strong>15 phút</strong>. Thay đổi sẽ đồng bộ trực tiếp lên Cloud cho toàn bộ học sinh.
+                    </p>
+                </div>
 
-                    <button type="button" id="btn-submit-quiz-top" class="btn btn-success">
-                        Nộp bài
+                <div class="time-control-group">
+                    <label for="teacher-minutes-input" style="font-size: 14px; font-weight: 600; color: var(--slate-700);">Số phút:</label>
+                    <input type="number" id="teacher-minutes-input" class="time-input" min="1" max="180" value="15">
+                    <button type="button" id="btn-save-exam-time" class="btn btn-primary">
+                        Lưu thời gian lên Cloud
                     </button>
                 </div>
             </div>
@@ -1236,7 +1236,7 @@
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--slate-800);">
                         Danh sách kết quả học sinh (<span id="teacher-table-count">0</span> bản ghi)
                     </h3>
-                    <span style="font-size: 12px; color: var(--slate-400);">Dữ liệu lưu tự động trên trình duyệt</span>
+                    <span style="font-size: 12px; color: var(--slate-400);">Đồng bộ trực tuyến Cloud Firestore &amp; dự phòng cục bộ</span>
                 </div>
 
                 <div class="table-scroll">
@@ -1337,10 +1337,42 @@
     <!-- ==================== THÔNG BÁO NHANH (TOAST) ==================== -->
     <div id="toast-notification" class="toast-banner hidden"></div>
 
+    <!-- ==================== FIREBASE SDK (COMPAT) ==================== -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
     <!-- ==================== JAVASCRIPT LOGIC HOÀN CHỈNH ==================== -->
     <script>
         (function () {
             "use strict";
+
+            // 0. KHỞI TẠO KẾT NỐI CLOUD FIRESTORE (DỰ ÁN: thivatly-3b156)
+            const firebaseConfig = {
+                apiKey: "AIzaSyDyt0aiNp0ay5j3lPBhFWGW1WK-jERYtX0",
+                authDomain: "thivatly-3b156.firebaseapp.com",
+                projectId: "thivatly-3b156",
+                storageBucket: "thivatly-3b156.firebasestorage.app",
+                messagingSenderId: "951547047982",
+                appId: "1:951547047982:web:0c4da93b9058f43770efbf",
+                measurementId: "G-32B6HHSBYL"
+            };
+
+            let firestoreDb = null;
+            let cloudConnected = false;
+            let cloudResultsList = [];
+
+            try {
+                if (typeof firebase !== "undefined") {
+                    if (!firebase.apps.length) {
+                        firebase.initializeApp(firebaseConfig);
+                    }
+                    firestoreDb = firebase.firestore();
+                    cloudConnected = true;
+                }
+            } catch (err) {
+                console.warn("Không thể khởi tạo Firebase:", err);
+                cloudConnected = false;
+            }
 
             // 1. DỮ LIỆU NGUYÊN VĂN 20 CÂU HỎI VẬT LÍ 11 (HỆ GDTX - BÀI 8, 9, 11)
             // Đáp án gốc: 1B, 2A, 3C, 4D, 5B, 6C, 7A, 8D, 9C, 10A, 11B, 12D, 13A, 14C, 15D, 16B, 17A, 18B, 19C, 20D
@@ -1649,6 +1681,14 @@
             function setConfiguredMinutes(mins) {
                 safeSet(STORAGE_MINUTES_KEY, String(mins));
                 syncDurationDisplays();
+                if (firestoreDb) {
+                    firestoreDb.collection("settings").doc("exam").set({
+                        durationMinutes: Number(mins),
+                        updatedAt: Date.now()
+                    }, { merge: true }).catch(function (err) {
+                        console.warn("Lỗi đồng bộ thời gian lên Cloud:", err);
+                    });
+                }
             }
 
             function syncDurationDisplays() {
@@ -1656,6 +1696,66 @@
                 document.getElementById("header-duration-label").textContent = mins + " phút";
                 document.getElementById("start-duration-val").textContent = mins + " Phút";
                 document.getElementById("teacher-minutes-input").value = mins;
+            }
+
+            // Lắng nghe thời gian làm bài realtime từ Cloud Firestore (settings/exam)
+            function subscribeExamSettingsRealtime() {
+                if (!firestoreDb) return;
+                firestoreDb.collection("settings").doc("exam").onSnapshot(function (docSnap) {
+                    if (docSnap.exists) {
+                        const data = docSnap.data();
+                        const mins = parseInt(data && data.durationMinutes, 10);
+                        if (!isNaN(mins) && mins >= 1 && mins <= 180) {
+                            safeSet(STORAGE_MINUTES_KEY, String(mins));
+                            syncDurationDisplays();
+                        }
+                    }
+                }, function (err) {
+                    console.warn("Lỗi lắng nghe cấu hình thời gian:", err);
+                });
+            }
+
+            // Lắng nghe danh sách điểm học sinh realtime từ Cloud Firestore (exam_results)
+            function subscribeResultsRealtime() {
+                const dotEl = document.getElementById("cloud-status-dot");
+                const textEl = document.getElementById("cloud-status-text");
+
+                if (!firestoreDb) {
+                    if (dotEl) dotEl.style.background = "#dc2626";
+                    if (textEl) textEl.textContent = "Chưa kết nối được Cloud Firestore (đang dùng bộ nhớ cục bộ)";
+                    return;
+                }
+
+                firestoreDb.collection("exam_results").onSnapshot(function (querySnapshot) {
+                    cloudConnected = true;
+                    if (dotEl) dotEl.style.background = "#16a34a";
+                    if (textEl) textEl.textContent = "Đã kết nối trực tuyến Cloud Firestore (thivatly-3b156) — Dữ liệu đồng bộ tức thì";
+
+                    const items = [];
+                    querySnapshot.forEach(function (doc) {
+                        const d = doc.data();
+                        items.push(Object.assign({}, d, {
+                            id: d.id || doc.id,
+                            firestoreDocId: doc.id
+                        }));
+                    });
+
+                    // Sắp xếp bài nộp mới nhất lên đầu
+                    items.sort(function (a, b) {
+                        return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+                    });
+
+                    cloudResultsList = items;
+                    safeSet(STORAGE_RESULTS_KEY, JSON.stringify(items));
+
+                    if (isTeacherAuthenticated) {
+                        refreshTeacherDashboard();
+                    }
+                }, function (err) {
+                    console.warn("Lỗi đọc dữ liệu từ Cloud Firestore:", err);
+                    if (dotEl) dotEl.style.background = "#dc2626";
+                    if (textEl) textEl.textContent = "Lỗi quyền truy cập Firestore! Hãy kiểm tra tab Rules (allow read, write: if true;)";
+                });
             }
 
             // 3. TRẠNG THÁI ỨNG DỤNG
@@ -1898,9 +1998,10 @@
                 const scoreNumber = rightCount * 0.5;
                 const scoreStr = scoreNumber.toFixed(1);
                 const submitTimestamp = formatTimestamp(new Date());
+                const nowMs = Date.now();
 
                 const resultObj = {
-                    id: Date.now() + "_" + Math.floor(Math.random() * 1000),
+                    id: nowMs + "_" + Math.floor(Math.random() * 1000),
                     name: currentStudent.name,
                     className: currentStudent.className,
                     correctCount: rightCount,
@@ -1908,6 +2009,7 @@
                     score: scoreStr,
                     duration: durationLabel,
                     timestamp: submitTimestamp,
+                    createdAtMs: nowMs,
                     details: reviewDetails
                 };
 
@@ -1922,6 +2024,12 @@
                 document.getElementById("res-class-val").textContent = res.className;
                 document.getElementById("res-duration-val").textContent = res.duration;
                 document.getElementById("res-time-val").textContent = res.timestamp;
+
+                const syncMsgEl = document.getElementById("res-sync-status-msg");
+                if (syncMsgEl) {
+                    syncMsgEl.style.color = "var(--primary)";
+                    syncMsgEl.textContent = "Đang gửi điểm lên hệ thống Cloud của giáo viên...";
+                }
 
                 const reviewList = document.getElementById("res-review-list");
                 reviewList.innerHTML = res.details.map(function (d) {
@@ -1950,6 +2058,9 @@
 
             // 7. QUẢN LÝ DỮ LIỆU & BẢNG ĐIỀU KHIỂN GIÁO VIÊN
             function loadAllResults() {
+                if (cloudConnected && Array.isArray(cloudResultsList)) {
+                    return cloudResultsList;
+                }
                 try {
                     const raw = safeGet(STORAGE_RESULTS_KEY);
                     if (!raw) return [];
@@ -1961,9 +2072,36 @@
             }
 
             function appendStudentResult(record) {
-                const list = loadAllResults();
-                list.push(record);
-                safeSet(STORAGE_RESULTS_KEY, JSON.stringify(list));
+                // Luôn lưu dự phòng vào localStorage trước
+                try {
+                    const raw = safeGet(STORAGE_RESULTS_KEY);
+                    const localList = raw ? JSON.parse(raw) : [];
+                    localList.unshift(record);
+                    safeSet(STORAGE_RESULTS_KEY, JSON.stringify(localList));
+                } catch (e) {}
+
+                const syncMsgEl = document.getElementById("res-sync-status-msg");
+
+                // Gửi trực tiếp lên Cloud Firestore collection 'exam_results'
+                if (firestoreDb) {
+                    firestoreDb.collection("exam_results").doc(String(record.id)).set(record)
+                        .then(function () {
+                            if (syncMsgEl) {
+                                syncMsgEl.style.color = "var(--success)";
+                                syncMsgEl.textContent = "✓ Kết quả của bạn đã được lưu trực tuyến thành công lên bảng điểm của giáo viên!";
+                            }
+                        })
+                        .catch(function (err) {
+                            console.error("Lỗi đẩy bài lên Firestore:", err);
+                            if (syncMsgEl) {
+                                syncMsgEl.style.color = "var(--danger)";
+                                syncMsgEl.textContent = "Đã lưu trên máy cá nhân (lỗi mạng hoặc Firestore Rules chưa bật allow write: if true).";
+                            }
+                        });
+                } else if (syncMsgEl) {
+                    syncMsgEl.style.color = "var(--success)";
+                    syncMsgEl.textContent = "Kết quả của bạn đã được lưu vào hệ thống.";
+                }
             }
 
             function classifyScore(scoreNum) {
@@ -2186,12 +2324,13 @@
                     { name: "Lê Hoàng Nam", className: "11A2", correctCount: 13, duration: "14 phút 12 giây" },
                     { name: "Phạm Ngọc Ánh", className: "11A2", correctCount: 9, duration: "14 phút 50 giây" }
                 ];
-                const existing = loadAllResults();
                 const nowStr = formatTimestamp(new Date());
+                const baseMs = Date.now();
 
-                samples.forEach(function (s, i) {
-                    existing.push({
-                        id: "sample_" + Date.now() + "_" + i,
+                const newRecords = samples.map(function (s, i) {
+                    const recId = "sample_" + baseMs + "_" + i;
+                    return {
+                        id: recId,
                         name: s.name,
                         className: s.className,
                         correctCount: s.correctCount,
@@ -2199,13 +2338,28 @@
                         score: (s.correctCount * 0.5).toFixed(1),
                         duration: s.duration,
                         timestamp: nowStr,
+                        createdAtMs: baseMs + i,
                         details: []
-                    });
+                    };
                 });
 
-                safeSet(STORAGE_RESULTS_KEY, JSON.stringify(existing));
-                refreshTeacherDashboard();
-                showToast("Đã thêm 4 học sinh mẫu vào bảng điểm!");
+                if (firestoreDb) {
+                    const batch = firestoreDb.batch();
+                    newRecords.forEach(function (rec) {
+                        const ref = firestoreDb.collection("exam_results").doc(rec.id);
+                        batch.set(ref, rec);
+                    });
+                    batch.commit().then(function () {
+                        showToast("Đã thêm 4 học sinh mẫu lên Cloud Firestore!");
+                    }).catch(function () {
+                        showToast("Lỗi ghi dữ liệu mẫu lên Cloud (kiểm tra Rules Firestore)!");
+                    });
+                } else {
+                    const existing = loadAllResults().concat(newRecords);
+                    safeSet(STORAGE_RESULTS_KEY, JSON.stringify(existing));
+                    refreshTeacherDashboard();
+                    showToast("Đã thêm 4 học sinh mẫu vào bảng điểm!");
+                }
             }
 
             // 10. TIỆN ÍCH CHUNG & MODAL XÁC NHẬN
@@ -2246,6 +2400,8 @@
             // 11. GẮN TOÀN BỘ SỰ KIỆN
             function initApp() {
                 syncDurationDisplays();
+                subscribeExamSettingsRealtime();
+                subscribeResultsRealtime();
 
                 // Học sinh bắt đầu làm bài
                 document.getElementById("form-student-start").addEventListener("submit", function (e) {
@@ -2379,12 +2535,29 @@
                 document.getElementById("btn-delete-all-data").addEventListener("click", function () {
                     openConfirmDialog(
                         "Xóa toàn bộ bảng điểm",
-                        "Bạn có chắc chắn muốn xóa toàn bộ danh sách kết quả đã lưu không? Hãy xuất file Excel (.xls) trước khi xóa!",
+                        "Bạn có chắc chắn muốn xóa toàn bộ danh sách kết quả trên Cloud Firestore không? Hãy xuất file Excel (.xls) trước khi xóa!",
                         "Xóa tất cả",
                         function () {
-                            safeRemove(STORAGE_RESULTS_KEY);
-                            refreshTeacherDashboard();
-                            showToast("Đã xóa toàn bộ bảng điểm.");
+                            if (firestoreDb && cloudResultsList.length > 0) {
+                                const batch = firestoreDb.batch();
+                                cloudResultsList.forEach(function (item) {
+                                    const docId = item.firestoreDocId || String(item.id);
+                                    batch.delete(firestoreDb.collection("exam_results").doc(docId));
+                                });
+                                batch.commit().then(function () {
+                                    safeRemove(STORAGE_RESULTS_KEY);
+                                    cloudResultsList = [];
+                                    refreshTeacherDashboard();
+                                    showToast("Đã xóa toàn bộ bảng điểm trên Cloud Firestore.");
+                                }).catch(function () {
+                                    showToast("Lỗi khi xóa dữ liệu trên Cloud!");
+                                });
+                            } else {
+                                safeRemove(STORAGE_RESULTS_KEY);
+                                cloudResultsList = [];
+                                refreshTeacherDashboard();
+                                showToast("Đã xóa toàn bộ bảng điểm.");
+                            }
                         }
                     );
                 });
@@ -2401,15 +2574,28 @@
                         const targetId = delBtn.getAttribute("data-delete-id");
                         openConfirmDialog(
                             "Xóa bài làm học sinh",
-                            "Bạn có chắc chắn muốn xóa kết quả bài làm của học sinh này?",
+                            "Bạn có chắc chắn muốn xóa kết quả bài làm của học sinh này khỏi Cloud?",
                             "Xóa",
                             function () {
-                                const remaining = loadAllResults().filter(function (item) {
-                                    return String(item.id) !== String(targetId);
+                                const targetObj = loadAllResults().find(function (item) {
+                                    return String(item.id) === String(targetId);
                                 });
-                                safeSet(STORAGE_RESULTS_KEY, JSON.stringify(remaining));
-                                refreshTeacherDashboard();
-                                showToast("Đã xóa kết quả học sinh.");
+                                const docId = (targetObj && targetObj.firestoreDocId) ? targetObj.firestoreDocId : String(targetId);
+
+                                if (firestoreDb) {
+                                    firestoreDb.collection("exam_results").doc(docId).delete().then(function () {
+                                        showToast("Đã xóa kết quả học sinh khỏi Cloud.");
+                                    }).catch(function () {
+                                        showToast("Lỗi khi xóa bản ghi trên Cloud!");
+                                    });
+                                } else {
+                                    const remaining = loadAllResults().filter(function (item) {
+                                        return String(item.id) !== String(targetId);
+                                    });
+                                    safeSet(STORAGE_RESULTS_KEY, JSON.stringify(remaining));
+                                    refreshTeacherDashboard();
+                                    showToast("Đã xóa kết quả học sinh.");
+                                }
                             }
                         );
                     }
