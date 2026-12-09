@@ -1023,62 +1023,57 @@
                     <div class="spec-item">
                         <span class="spec-val">10 Điểm</span>
                         <span class="spec-lbl">0,5 điểm / câu</span>
-                    <span>Đã hoàn thành bài làm?</span>
-                </div>
-
-                <div style="padding: 18px 24px;">
-                    <p id="res-sync-status-msg" style="font-size: 13.5px; font-weight: 600; color: var(--primary); margin-bottom: 14px;">
-                        Đang đồng bộ kết quả bài làm lên hệ thống của giáo viên...
-                    </p>
-                    <button type="button" id="btn-student-return-home" class="btn btn-primary">
-                        Quay về màn hình chính
-                    </button>
+                    </div>
                 </div>
             </div>
 
-            <h3 style="font-size: 17px; font-weight: 800; color: var(--slate-800); margin-bottom: 14px;">
-                Xem lại bài làm &amp; Hướng dẫn giải chi tiết
-            </h3>
-            <div id="res-review-list">
-                <!-- Chi tiết 20 câu -->
-            </div>
+            <form id="form-student-start" class="start-form-body" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="student-name-input">Họ và tên học sinh <span>*</span></label>
+                    <input type="text" id="student-name-input" class="form-input" placeholder="Ví dụ: Nguyễn Văn An" required autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="student-class-input">Lớp <span>*</span></label>
+                    <input type="text" id="student-class-input" class="form-input" placeholder="Ví dụ: 11A1" required>
+                </div>
+
+                <div class="rule-box">
+                    <strong>Lưu ý khi làm bài:</strong> Hệ thống tự động đảo ngẫu nhiên thứ tự 20 câu hỏi và 4 lựa chọn A, B, C, D. Khi hết thời gian, bài làm sẽ được tự động nộp và gửi điểm về giáo viên.
+                </div>
+
+                <div id="student-start-error" class="alert-error hidden" style="margin-top: 0; margin-bottom: 14px;">
+                    Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu làm bài!
+                </div>
+
+                <button type="submit" id="btn-start-exam" class="btn btn-primary btn-lg">
+                    Bắt đầu làm bài
+                </button>
+            </form>
         </div>
-    </section>
+    </main>
 
-    <!-- ==================== 5. GIAO DIỆN QUẢN LÝ DÀNH CHO GIÁO VIÊN ==================== -->
-    <section id="screen-teacher-dashboard" class="hidden teacher-dashboard">
-        <div class="container">
-            <!-- Thanh trạng thái kết nối Cloud Firestore -->
-            <div class="settings-card" style="padding: 14px 20px; background: #f0fdf4; border-color: #bbf7d0;">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <span id="cloud-status-dot" style="width: 11px; height: 11px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
-                    <span id="cloud-status-text" style="font-size: 13.5px; font-weight: 700; color: #166534;">
-                        Đang kết nối tới Cloud Firestore (thivatly-3b156)...
-                    </span>
+    <!-- ==================== 3. GIAO DIỆN HỌC SINH: MÀN HÌNH LÀM BÀI THI ==================== -->
+    <section id="screen-student-quiz" class="hidden">
+        <div class="quiz-subbar">
+            <div class="container quiz-subbar-inner">
+                <div class="candidate-info">
+                    Thí sinh: <strong id="quiz-student-name">--</strong> &bull;
+                    Lớp: <strong id="quiz-student-class">--</strong> &bull;
+                    Đã chọn: <strong id="quiz-progress-text" style="color: var(--primary);">0/20</strong>
                 </div>
-                <span style="font-size: 12px; color: #15803d;">Tự động cập nhật khi học sinh nộp bài từ bất kỳ máy nào</span>
-            </div>
 
-            <!-- Cài đặt thời gian làm bài -->
-            <div class="settings-card">
-                <div>
-                    <h2 style="font-size: 16px; font-weight: 800; color: var(--slate-800); display: flex; align-items: center; gap: 8px;">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div id="quiz-timer-box" class="timer-pill" title="Thời gian còn lại">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"></circle>
                             <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
-                        <span>Cài đặt thời gian làm bài cho học sinh</span>
-                    </h2>
-                    <p style="font-size: 13px; color: var(--slate-500); margin-top: 2px;">
-                        Thời gian mặc định là <strong>15 phút</strong>. Thay đổi sẽ đồng bộ trực tiếp lên Cloud cho toàn bộ học sinh.
-                    </p>
-                </div>
+                        <span id="quiz-timer-text">15:00</span>
+                    </div>
 
-                <div class="time-control-group">
-                    <label for="teacher-minutes-input" style="font-size: 14px; font-weight: 600; color: var(--slate-700);">Số phút:</label>
-                    <input type="number" id="teacher-minutes-input" class="time-input" min="1" max="180" value="15">
-                    <button type="button" id="btn-save-exam-time" class="btn btn-primary">
-                        Lưu thời gian lên Cloud
+                    <button type="button" id="btn-submit-quiz-top" class="btn btn-success">
+                        Nộp bài
                     </button>
                 </div>
             </div>
@@ -1138,8 +1133,8 @@
                 </div>
 
                 <div style="padding: 18px 24px;">
-                    <p style="font-size: 13px; color: var(--slate-500); margin-bottom: 14px;">
-                        Kết quả của bạn đã được lưu tự động vào hệ thống quản lý của giáo viên.
+                    <p id="res-sync-status-msg" style="font-size: 13.5px; font-weight: 600; color: var(--primary); margin-bottom: 14px;">
+                        Đang đồng bộ kết quả bài làm lên hệ thống của giáo viên...
                     </p>
                     <button type="button" id="btn-student-return-home" class="btn btn-primary">
                         Quay về màn hình chính
@@ -1159,6 +1154,17 @@
     <!-- ==================== 5. GIAO DIỆN QUẢN LÝ DÀNH CHO GIÁO VIÊN ==================== -->
     <section id="screen-teacher-dashboard" class="hidden teacher-dashboard">
         <div class="container">
+            <!-- Thanh trạng thái kết nối Cloud Firestore -->
+            <div class="settings-card" style="padding: 14px 20px; background: #f0fdf4; border-color: #bbf7d0;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="cloud-status-dot" style="width: 11px; height: 11px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
+                    <span id="cloud-status-text" style="font-size: 13.5px; font-weight: 700; color: #166534;">
+                        Đang kết nối tới Cloud Firestore (thivatly-3b156)...
+                    </span>
+                </div>
+                <span style="font-size: 12px; color: #15803d;">Tự động cập nhật khi học sinh nộp bài từ bất kỳ máy nào</span>
+            </div>
+
             <!-- Cài đặt thời gian làm bài -->
             <div class="settings-card">
                 <div>
@@ -1170,7 +1176,7 @@
                         <span>Cài đặt thời gian làm bài cho học sinh</span>
                     </h2>
                     <p style="font-size: 13px; color: var(--slate-500); margin-top: 2px;">
-                        Thời gian mặc định là <strong>15 phút</strong>. Thay đổi sẽ áp dụng ngay cho lượt thi tiếp theo.
+                        Thời gian mặc định là <strong>15 phút</strong>. Thay đổi sẽ đồng bộ trực tiếp lên Cloud cho toàn bộ học sinh.
                     </p>
                 </div>
 
@@ -1178,7 +1184,7 @@
                     <label for="teacher-minutes-input" style="font-size: 14px; font-weight: 600; color: var(--slate-700);">Số phút:</label>
                     <input type="number" id="teacher-minutes-input" class="time-input" min="1" max="180" value="15">
                     <button type="button" id="btn-save-exam-time" class="btn btn-primary">
-                        Lưu thời gian
+                        Lưu thời gian lên Cloud
                     </button>
                 </div>
             </div>
@@ -1346,6 +1352,11 @@
         (function () {
             "use strict";
 
+            // Bảo vệ toàn cục tránh gián đoạn giao diện nếu mạng chặn SDK ngoài
+            window.addEventListener("error", function (e) {
+                console.warn("Đã bắt lỗi ngoại lệ an toàn:", e.message);
+            });
+
             // 0. KHỞI TẠO KẾT NỐI CLOUD FIRESTORE (DỰ ÁN: thivatly-3b156)
             const firebaseConfig = {
                 apiKey: "AIzaSyDyt0aiNp0ay5j3lPBhFWGW1WK-jERYtX0",
@@ -1361,17 +1372,22 @@
             let cloudConnected = false;
             let cloudResultsList = [];
 
-            try {
-                if (typeof firebase !== "undefined") {
-                    if (!firebase.apps.length) {
-                        firebase.initializeApp(firebaseConfig);
+            function initFirebaseSafe() {
+                try {
+                    if (typeof firebase !== "undefined" && firebase && typeof firebase.initializeApp === "function") {
+                        if (!firebase.apps || !firebase.apps.length) {
+                            firebase.initializeApp(firebaseConfig);
+                        }
+                        if (typeof firebase.firestore === "function") {
+                            firestoreDb = firebase.firestore();
+                            cloudConnected = true;
+                        }
                     }
-                    firestoreDb = firebase.firestore();
-                    cloudConnected = true;
+                } catch (err) {
+                    console.warn("Không thể khởi tạo Firebase:", err);
+                    firestoreDb = null;
+                    cloudConnected = false;
                 }
-            } catch (err) {
-                console.warn("Không thể khởi tạo Firebase:", err);
-                cloudConnected = false;
             }
 
             // 1. DỮ LIỆU NGUYÊN VĂN 20 CÂU HỎI VẬT LÍ 11 (HỆ GDTX - BÀI 8, 9, 11)
@@ -1682,37 +1698,44 @@
                 safeSet(STORAGE_MINUTES_KEY, String(mins));
                 syncDurationDisplays();
                 if (firestoreDb) {
-                    firestoreDb.collection("settings").doc("exam").set({
-                        durationMinutes: Number(mins),
-                        updatedAt: Date.now()
-                    }, { merge: true }).catch(function (err) {
-                        console.warn("Lỗi đồng bộ thời gian lên Cloud:", err);
-                    });
+                    try {
+                        firestoreDb.collection("exam_settings").doc("config").set({
+                            durationMinutes: Number(mins),
+                            updatedAt: Date.now()
+                        }, { merge: true }).catch(function (err) {
+                            console.warn("Lỗi đồng bộ thời gian lên Cloud:", err);
+                        });
+                    } catch (e) {}
                 }
             }
 
             function syncDurationDisplays() {
                 const mins = getConfiguredMinutes();
-                document.getElementById("header-duration-label").textContent = mins + " phút";
-                document.getElementById("start-duration-val").textContent = mins + " Phút";
-                document.getElementById("teacher-minutes-input").value = mins;
+                const headerLbl = document.getElementById("header-duration-label");
+                const startVal = document.getElementById("start-duration-val");
+                const teacherInp = document.getElementById("teacher-minutes-input");
+                if (headerLbl) headerLbl.textContent = mins + " phút";
+                if (startVal) startVal.textContent = mins + " Phút";
+                if (teacherInp) teacherInp.value = mins;
             }
 
-            // Lắng nghe thời gian làm bài realtime từ Cloud Firestore (settings/exam)
+            // Lắng nghe thời gian làm bài realtime từ Cloud Firestore (exam_settings/config)
             function subscribeExamSettingsRealtime() {
                 if (!firestoreDb) return;
-                firestoreDb.collection("settings").doc("exam").onSnapshot(function (docSnap) {
-                    if (docSnap.exists) {
-                        const data = docSnap.data();
-                        const mins = parseInt(data && data.durationMinutes, 10);
-                        if (!isNaN(mins) && mins >= 1 && mins <= 180) {
-                            safeSet(STORAGE_MINUTES_KEY, String(mins));
-                            syncDurationDisplays();
+                try {
+                    firestoreDb.collection("exam_settings").doc("config").onSnapshot(function (docSnap) {
+                        if (docSnap.exists) {
+                            const data = docSnap.data();
+                            const mins = parseInt(data && data.durationMinutes, 10);
+                            if (!isNaN(mins) && mins >= 1 && mins <= 180) {
+                                safeSet(STORAGE_MINUTES_KEY, String(mins));
+                                syncDurationDisplays();
+                            }
                         }
-                    }
-                }, function (err) {
-                    console.warn("Lỗi lắng nghe cấu hình thời gian:", err);
-                });
+                    }, function (err) {
+                        console.warn("Lỗi lắng nghe cấu hình thời gian:", err);
+                    });
+                } catch (e) {}
             }
 
             // Lắng nghe danh sách điểm học sinh realtime từ Cloud Firestore (exam_results)
@@ -1726,36 +1749,38 @@
                     return;
                 }
 
-                firestoreDb.collection("exam_results").onSnapshot(function (querySnapshot) {
-                    cloudConnected = true;
-                    if (dotEl) dotEl.style.background = "#16a34a";
-                    if (textEl) textEl.textContent = "Đã kết nối trực tuyến Cloud Firestore (thivatly-3b156) — Dữ liệu đồng bộ tức thì";
+                try {
+                    firestoreDb.collection("exam_results").onSnapshot(function (querySnapshot) {
+                        cloudConnected = true;
+                        if (dotEl) dotEl.style.background = "#16a34a";
+                        if (textEl) textEl.textContent = "Đã kết nối trực tuyến Cloud Firestore (thivatly-3b156) — Dữ liệu đồng bộ tức thì";
 
-                    const items = [];
-                    querySnapshot.forEach(function (doc) {
-                        const d = doc.data();
-                        items.push(Object.assign({}, d, {
-                            id: d.id || doc.id,
-                            firestoreDocId: doc.id
-                        }));
+                        const items = [];
+                        querySnapshot.forEach(function (doc) {
+                            const d = doc.data();
+                            items.push(Object.assign({}, d, {
+                                id: d.id || doc.id,
+                                firestoreDocId: doc.id
+                            }));
+                        });
+
+                        // Sắp xếp bài nộp mới nhất lên đầu
+                        items.sort(function (a, b) {
+                            return (b.createdAtMs || 0) - (a.createdAtMs || 0);
+                        });
+
+                        cloudResultsList = items;
+                        safeSet(STORAGE_RESULTS_KEY, JSON.stringify(items));
+
+                        if (isTeacherAuthenticated) {
+                            refreshTeacherDashboard();
+                        }
+                    }, function (err) {
+                        console.warn("Lỗi đọc dữ liệu từ Cloud Firestore:", err);
+                        if (dotEl) dotEl.style.background = "#dc2626";
+                        if (textEl) textEl.textContent = "Lỗi quyền truy cập Firestore! Hãy kiểm tra tab Rules (allow read, write: if true;)";
                     });
-
-                    // Sắp xếp bài nộp mới nhất lên đầu
-                    items.sort(function (a, b) {
-                        return (b.createdAtMs || 0) - (a.createdAtMs || 0);
-                    });
-
-                    cloudResultsList = items;
-                    safeSet(STORAGE_RESULTS_KEY, JSON.stringify(items));
-
-                    if (isTeacherAuthenticated) {
-                        refreshTeacherDashboard();
-                    }
-                }, function (err) {
-                    console.warn("Lỗi đọc dữ liệu từ Cloud Firestore:", err);
-                    if (dotEl) dotEl.style.background = "#dc2626";
-                    if (textEl) textEl.textContent = "Lỗi quyền truy cập Firestore! Hãy kiểm tra tab Rules (allow read, write: if true;)";
-                });
+                } catch (e) {}
             }
 
             // 3. TRẠNG THÁI ỨNG DỤNG
@@ -2399,7 +2424,12 @@
 
             // 11. GẮN TOÀN BỘ SỰ KIỆN
             function initApp() {
+                // Luôn hiển thị giao diện học sinh ngay lập tức trước mọi thao tác mạng
+                switchView("screen-student-start");
                 syncDurationDisplays();
+
+                // Khởi tạo Firebase an toàn sau khi UI đã sẵn sàng
+                initFirebaseSafe();
                 subscribeExamSettingsRealtime();
                 subscribeResultsRealtime();
 
