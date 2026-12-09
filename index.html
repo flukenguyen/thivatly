@@ -927,21 +927,6 @@
             margin-top: 12px;
         }
 
-        .quick-cred-box {
-            background: var(--slate-100);
-            border: 1px solid var(--slate-200);
-            border-radius: 12px;
-            padding: 10px 12px;
-            margin-top: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            font-size: 12.5px;
-            color: var(--slate-600);
-        }
-
         .toast-banner {
             position: fixed;
             bottom: 20px;
@@ -1283,14 +1268,13 @@
             <form id="form-teacher-login" novalidate>
                 <div class="form-group">
                     <label class="form-label" for="login-username-input">Tài khoản</label>
-                    <input type="text" id="login-username-input" class="form-input" placeholder="Nhập tài khoản (admin)" autocomplete="off">
+                    <input type="text" id="login-username-input" class="form-input" placeholder="Nhập tài khoản giáo viên" autocomplete="off">
                 </div>
 
                 <div class="form-group" style="margin-bottom: 0;">
                     <label class="form-label" for="login-password-input">Mật khẩu</label>
-                    <input type="password" id="login-password-input" class="form-input" placeholder="Nhập mật khẩu (giaovien123)">
+                    <input type="password" id="login-password-input" class="form-input" placeholder="Nhập mật khẩu">
                 </div>
-
 
                 <div id="login-error-alert" class="alert-error hidden">
                     Tài khoản hoặc mật khẩu không chính xác!
@@ -2481,13 +2465,6 @@
                     setTimeout(function () {
                         document.getElementById("login-username-input").focus();
                     }, 60);
-                });
-
-                // Điền nhanh tài khoản & mật khẩu giáo viên
-                document.getElementById("btn-fill-quick-login").addEventListener("click", function () {
-                    document.getElementById("login-username-input").value = TEACHER_USER;
-                    document.getElementById("login-password-input").value = TEACHER_PASS;
-                    document.getElementById("login-error-alert").classList.add("hidden");
                 });
 
                 // Đóng modal đăng nhập
